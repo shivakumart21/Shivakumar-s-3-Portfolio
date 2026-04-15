@@ -1,187 +1,107 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
-
-:root {
-  --bg-primary: #0a0a0f;
-  --bg-secondary: #13141f;
-  --bg-panel: rgba(20, 21, 35, 0.7);
-  --text-primary: #ffffff;
-  --text-secondary: #a0a5cc;
-  --accent-cyan: #00f0ff;
-  --accent-purple: #8a2be2;
-  --accent-pink: #ff0055;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Debate Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
   
-  --gradient-ai: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
-  --gradient-human: linear-gradient(135deg, var(--accent-cyan), #00ff88);
-  --gradient-aivsai: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+  <header>
+    <div class="logo" onclick="goHome()">
+      <span>⚖️</span>
+      <span class="text-gradient">DebateAI</span>
+    </div>
+    <div class="nav-links">
+      <button class="btn btn-secondary" onclick="goHome()">Home</button>
+    </div>
+  </header>
 
+  <main>
+    <!-- Home View -->
+    <div id="home-view" class="hero">
+      <h1>Welcome to the <br><span class="text-gradient">Ultimate AI Debate Platform</span></h1>
+      <p>Explore complex topics through structured debates. Choose your mode and witness the power of logical argumentation powered by AI.</p>
+      
+      <div class="modes-grid">
+        <!-- AI vs AI Mode -->
+        <div class="glass-panel mode-card" onclick="startDebate('ai-vs-ai')">
+          <div class="mode-icon">🤖 ⚡ 🤖</div>
+          <h3>AI vs AI</h3>
+          <p>Watch two distinct AI personas debate complex topics from opposing perspectives. Perfect for exploring all sides of an issue without bias.</p>
+          <button class="btn btn-primary">Start AI Battle</button>
+        </div>
 
-  --shadow-neon: 0 0 20px rgba(138, 43, 226, 0.3);
-  --border-radius-lg: 16px;
-  --border-radius-md: 12px;
-  --border-radius-sm: 8px;
-}
+        <!-- Human vs AI Mode -->
+        <div class="glass-panel mode-card" onclick="startDebate('human-vs-ai')">
+          <div class="mode-icon">👤 ⚡ 🤖</div>
+          <h3>Human vs AI</h3>
+          <p>Test your critical thinking skills. Present your arguments and get real-time counter-arguments from an advanced AI system.</p>
+          <button class="btn btn-primary">Challenge AI</button>
+        </div>
+      </div>
+    </div>
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+    <!-- Arena View -->
+    <div id="arena-view">
+      <div class="arena-header">
+        <h2>Debate Arena: <span class="text-gradient" id="arena-mode-title">AI vs AI</span></h2>
+        <button class="btn btn-secondary" onclick="goHome()">End Debate</button>
+      </div>
 
-body {
-  font-family: 'Outfit', sans-serif;
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  min-height: 100vh;
-  overflow-x: hidden;
-  background-image: 
-    radial-gradient(circle at 15% 50%, rgba(138, 43, 226, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 85% 30%, rgba(0, 240, 255, 0.08) 0%, transparent 50%);
-  background-attachment: fixed;
-}
+      <div class="topic-input-container">
+        <input type="text" id="topic-input" class="input-glass" placeholder="Enter a debate topic (e.g., 'Is Artificial General Intelligence a threat?')" />
+        <button class="btn btn-primary" onclick="initiateDebate()">Begin Match</button>
+      </div>
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg-primary);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--bg-secondary);
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-purple);
-}
+      <div class="debate-stage">
+        <div class="stage-split">
+          <!-- Pro Side (Left) -->
+          <div class="glass-panel debater-box pro-side">
+            <div class="debater-header">
+              <div class="debater-icon" id="pro-icon">🟢</div>
+              <div>
+                <h3 id="pro-title">Proponent (AI)</h3>
+                <span style="color:var(--text-secondary); font-size:0.9rem">Defending the topic</span>
+              </div>
+            </div>
+            <div class="debater-content" id="pro-content">
+              <p style="color: rgba(255,255,255,0.5); font-style: italic;">Awaiting topic...</p>
+            </div>
+            <textarea id="human-input-pro" class="input-glass debater-input" placeholder="Type your argument here..." style="display: none;"></textarea>
+            <button id="human-submit-btn" class="btn btn-secondary" style="margin-top: 1rem; display: none;" onclick="submitHumanArgument()">Submit Argument</button>
+          </div>
 
-/* Animations */
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-  100% { transform: translateY(0px); }
-}
+          <!-- Con Side (Right) -->
+          <div class="glass-panel debater-box con-side">
+            <div class="debater-header">
+              <div class="debater-icon" id="con-icon">🔴</div>
+              <div>
+                <h3 id="con-title">Opponent (AI)</h3>
+                <span style="color:var(--text-secondary); font-size:0.9rem">Opposing the topic</span>
+              </div>
+            </div>
+            <div class="debater-content" id="con-content">
+              <p style="color: rgba(255,255,255,0.5); font-style: italic;">Awaiting topic...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
 
-@keyframes pulse-glow {
-  0% { box-shadow: 0 0 10px rgba(0, 240, 255, 0.2); }
-  50% { box-shadow: 0 0 20px rgba(0, 240, 255, 0.5); }
-  100% { box-shadow: 0 0 10px rgba(0, 240, 255, 0.2); }
-}
+  <footer>
+    <div class="contact-info">
+      <div class="contact-name">Developed by Shivakumar T</div>
+      <div class="contact-details">
+        <span>📞 6363211415</span>
+        <span>✉️ shivut212121@gmail.com</span>
+      </div>
+    </div>
+  </footer>
 
-@keyframes slide-up {
-  0% { opacity: 0; transform: translateY(20px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-.animate-slide-up {
-  animation: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Glassmorphism Classes */
-.glass-panel {
-  background: var(--bg-panel);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-}
-
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 24px;
-  border-radius: var(--border-radius-md);
-  font-family: 'Outfit', sans-serif;
-  font-weight: 600;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  border: none;
-  text-decoration: none;
-}
-
-.btn-primary {
-  background: var(--gradient-ai);
-  color: white;
-  box-shadow: var(--shadow-neon);
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 30px rgba(138, 43, 226, 0.5);
-  filter: brightness(1.1);
-}
-
-.btn-secondary {
-  background: transparent;
-  color: var(--text-primary);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: var(--accent-cyan);
-}
-
-.btn-icon {
-  padding: 12px;
-  border-radius: 50%;
-}
-
-/* Typography Gradient */
-.text-gradient {
-  background: var(--gradient-ai);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.text-gradient-alt {
-  background: var(--gradient-aivsai);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Inputs */
-.input-glass {
-  background: rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: white;
-  padding: 16px;
-  border-radius: var(--border-radius-md);
-  font-family: 'Inter', sans-serif;
-  font-size: 1rem;
-  transition: all 0.3s ease;
-  outline: none;
-  width: 100%;
-}
-
-.input-glass:focus {
-  border-color: var(--accent-cyan);
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
-}
-
-.input-glass::placeholder {
-  color: rgba(255, 255, 255, 0.3);
-}
-
-/* Utilities */
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-.flex-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.text-center { text-align: center; }
-.mt-4 { margin-top: 1rem; }
-.mb-4 { margin-bottom: 1rem; }
-.mb-8 { margin-bottom: 2rem; }
+  <script src="script.js"></script>
+</body>
+</html>
