@@ -13,7 +13,8 @@
   --gradient-ai: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
   --gradient-human: linear-gradient(135deg, var(--accent-cyan), #00ff88);
   --gradient-aivsai: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
-  
+
+
   --shadow-neon: 0 0 20px rgba(138, 43, 226, 0.3);
   --border-radius-lg: 16px;
   --border-radius-md: 12px;
